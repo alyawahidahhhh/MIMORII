@@ -1,0 +1,411 @@
+/* ============================================================
+   MIMORII - Tema Putih & Biru Modern, Bersih, Mudah Dibaca
+   ============================================================ */
+
+:root {
+  --mmr-blue-900: #1e3a8a;
+  --mmr-blue-700: #1d4ed8;
+  --mmr-blue-600: #2563eb;
+  --mmr-blue-500: #3b82f6;
+  --mmr-blue-100: #dbeafe;
+  --mmr-blue-50: #eff6ff;
+  --mmr-bg: #f4f8ff;
+  --mmr-surface: #ffffff;
+  --mmr-border: #dce7f7;
+  --mmr-text: #0f172a;
+  --mmr-muted: #475569;
+  --mmr-sidebar-width: 280px;
+}
+
+html, body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--mmr-text);
+  background-color: var(--mmr-bg);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layout Wrapper */
+.mmr-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.mmr-sidebar {
+  width: var(--mmr-sidebar-width);
+  background: var(--mmr-surface);
+  border-right: 1px solid var(--mmr-border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  transition: transform 0.25s ease, width 0.25s ease;
+  box-shadow: 4px 0 24px rgba(30, 58, 138, 0.04);
+}
+
+.mmr-brand {
+  padding: 1.25rem 1.35rem;
+  background: linear-gradient(135deg, var(--mmr-blue-700), var(--mmr-blue-600));
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.mmr-brand-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.mmr-brand-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  line-height: 1.15;
+}
+
+.mmr-brand-sub {
+  font-size: 0.78rem;
+  color: #dbeafe;
+  font-weight: 500;
+}
+
+.mmr-nav-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0.9rem 1.5rem;
+}
+
+.mmr-nav-group {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #64748b;
+  padding: 0.75rem 0.85rem 0.35rem;
+}
+
+.mmr-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: 12px;
+  color: #1e293b;
+  text-decoration: none;
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  transition: all 0.16s ease;
+}
+
+.mmr-nav-link i {
+  font-size: 1.18rem;
+  color: var(--mmr-blue-600);
+  width: 22px;
+  text-align: center;
+}
+
+.mmr-nav-link:hover {
+  background-color: var(--mmr-blue-50);
+  color: var(--mmr-blue-700);
+}
+
+.mmr-nav-link.active {
+  background: linear-gradient(135deg, var(--mmr-blue-700), var(--mmr-blue-600));
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+}
+
+.mmr-nav-link.active i {
+  color: #ffffff;
+}
+
+.mmr-sidebar-footer {
+  padding: 0.9rem 1rem;
+  border-top: 1px solid var(--mmr-border);
+  background: #f8fbff;
+}
+
+/* Main Content */
+.mmr-main {
+  flex: 1;
+  margin-left: var(--mmr-sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mmr-topbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--mmr-border);
+  padding: 0.85rem 1.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mmr-content {
+  padding: 1.5rem 1.75rem 2.5rem;
+  flex: 1;
+}
+
+/* Cards & Surfaces */
+.mmr-card {
+  background: var(--mmr-surface);
+  border: 1px solid var(--mmr-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(30, 58, 138, 0.04);
+}
+
+.mmr-card-header {
+  padding: 1.15rem 1.4rem;
+  border-bottom: 1px solid #edf2fb;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+/* KPI Stat Cards */
+.mmr-kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--mmr-border);
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  height: 100%;
+}
+
+.mmr-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.1);
+}
+
+.mmr-kpi-card.kpi-blue {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.mmr-kpi-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  background: var(--mmr-blue-50);
+  color: var(--mmr-blue-700);
+  flex-shrink: 0;
+}
+
+.kpi-blue .mmr-kpi-icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.mmr-kpi-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.mmr-kpi-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--mmr-muted);
+}
+
+.kpi-blue .mmr-kpi-label {
+  color: #dbeafe;
+}
+
+/* Tables - Bigger, clearer fonts */
+.mmr-table {
+  margin-bottom: 0;
+  font-size: 0.96rem;
+}
+
+.mmr-table thead th {
+  background-color: var(--mmr-blue-50);
+  color: var(--mmr-blue-900);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid #bfdbfe;
+  padding: 0.9rem 1rem;
+  white-space: nowrap;
+}
+
+.mmr-table tbody td {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+  border-color: #edf2fb;
+}
+
+.mmr-table tbody tr:hover {
+  background-color: #f8fbff;
+}
+
+/* Emoji Badges & Illustrations */
+.mmr-emoji-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--mmr-blue-50);
+  border: 1px solid #bfdbfe;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+
+.mmr-emoji-avatar.lg {
+  width: 58px;
+  height: 58px;
+  font-size: 2rem;
+  border-radius: 16px;
+}
+
+.emoji-picker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.emoji-choice-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.emoji-choice-btn:hover,
+.emoji-choice-btn.selected {
+  border-color: var(--mmr-blue-600);
+  background: var(--mmr-blue-50);
+  transform: scale(1.06);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.18);
+}
+
+/* Forms - Comfortable large readable fields */
+.form-label {
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: #1e293b;
+}
+
+.form-control,
+.form-select {
+  font-size: 1rem;
+  padding: 0.62rem 0.9rem;
+  border-radius: 10px;
+  border-color: #cbd5e1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--mmr-blue-500);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.96rem;
+}
+
+.btn-primary {
+  background-color: var(--mmr-blue-600);
+  border-color: var(--mmr-blue-600);
+}
+
+.btn-primary:hover {
+  background-color: var(--mmr-blue-700);
+  border-color: var(--mmr-blue-700);
+}
+
+/* Mobile Sidebar Backdrop */
+.mmr-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1035;
+}
+
+@media (max-width: 991.98px) {
+  .mmr-sidebar {
+    transform: translateX(-100%);
+  }
+  .mmr-sidebar.show {
+    transform: translateX(0);
+  }
+  .mmr-backdrop.show {
+    display: block;
+  }
+  .mmr-main {
+    margin-left: 0;
+  }
+  .mmr-content {
+    padding: 1.15rem 1rem 2rem;
+  }
+  .mmr-topbar {
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* Print Styling */
+@media print {
+  .no-print,
+  .mmr-sidebar,
+  .mmr-topbar,
+  .mmr-backdrop {
+    display: none !important;
+  }
+  .mmr-main {
+    margin-left: 0 !important;
+  }
+  body {
+    background: #ffffff !important;
+    font-size: 12pt;
+  }
+  .mmr-card {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+}
